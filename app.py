@@ -29,23 +29,15 @@ channel_key = st.radio(
     horizontal=True,
 )
 
-with st.expander("Settings", expanded=False):
-    token_input = st.text_input(
-        "Slack Token (leave blank to use default)",
-        type="password",
-        placeholder="xoxb-…",
-    )
-
 # ── Run ───────────────────────────────────────────────────────────────────────
 
 if st.button("Run", type="primary", use_container_width=True):
-    token = token_input.strip() or SLACK_TOKEN
-    if not token:
-        st.error("No Slack token found. Set the SLACK_TOKEN environment variable or enter one in Settings.")
+    if not SLACK_TOKEN:
+        st.error("SLACK_TOKEN environment variable is not set.")
         st.stop()
     channel_id = resolve_channel(channel_key)
     ch_name    = CHANNEL_NAMES[channel_key]
-    client     = WebClient(token=token)
+    client     = WebClient(token=SLACK_TOKEN)
 
     buf, filename, count = None, None, 0
 
